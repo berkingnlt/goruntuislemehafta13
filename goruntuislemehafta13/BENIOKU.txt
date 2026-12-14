@@ -1,0 +1,30 @@
+TEMPLATE MATCHING VERİ SETİ
+===========================
+
+Tüm görüntü ve videolar ders için sentetik olarak üretilmiştir. Doğru cevaplar bilindiği için
+sonuçlarınızı sayısal olarak kontrol edebilirsiniz.
+
+FİKSTÜR GÖRÜNTÜLERİ (750 x 530)
+-------------------------------
+fikstur_A.png      Temiz ışık. 4 x 6 = 24 cep. Bazı cepler boş, bir parça ters takılmış.
+fikstur_B.png      Eğimli ışık, vinyet, gürültü ve hafif bulanıklık. Boş cepler, eğik takılmış
+                   parçalar ve bir kusurlu parça (merkez deliği yok) içerir.
+sablon_parca.png   Fikstür için şablon (68 x 68). Doğru yönde takılmış tek parça.
+
+*_dogru_cevap.json  Her cebin merkez koordinatı ve durumu: "dolu", "bos", "kusurlu";
+                    eğik takılmış parçalar için "aci_derece".
+
+KONVEYÖR VİDEOLARI (960 x 540, 30 fps, 600 kare = 20 sn)
+--------------------------------------------------------
+konveyor_kolay.mp4  Yalnızca hedef parça; bant hızı 6 piksel/kare, soldan sağa.
+konveyor_zor.mp4    Hedef parçaya ek olarak sayılmaması gereken kare pul ve altıgen somun,
+                    ±10° dönme, ışık titremesi ve gürültü.
+sablon_konveyor.png Video için şablon (66 x 66). Bant üzerindeki hedef parçadan kırpılmıştır.
+
+Sayım çizgisi: x = 480 (dikey çizgi). Bir parçanın merkezi bu çizgiyi soldan sağa geçtiğinde
+bir kez sayılır.
+
+*_dogru_cevap.json    Çizgiyi geçen hedef parça sayısı ve her geçişin kare numarası.
+*_kare_kutulari.json  Her karedeki nesnelerin merkezi ve türü (kare bazlı değerlendirme için).
+
+NOT: Fikstür şablonunu videoda kullanmayın. Şablon, arandığı sahneden kırpılmalıdır.

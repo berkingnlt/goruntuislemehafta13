@@ -1,0 +1,91 @@
+{
+ "video": "konveyor_kolay.mp4",
+ "boyut": [
+  960,
+  540
+ ],
+ "fps": 30,
+ "kare_sayisi": 600,
+ "bant_hizi_px_kare": 6,
+ "sayim_cizgisi_x": 480,
+ "cizgiyi_gecen_hedef_parca": 19,
+ "cizgiyi_gecen_diger_parca": 0,
+ "gecisler": [
+  {
+   "kare": 115,
+   "tur": "hedef"
+  },
+  {
+   "kare": 142,
+   "tur": "hedef"
+  },
+  {
+   "kare": 177,
+   "tur": "hedef"
+  },
+  {
+   "kare": 207,
+   "tur": "hedef"
+  },
+  {
+   "kare": 241,
+   "tur": "hedef"
+  },
+  {
+   "kare": 260,
+   "tur": "hedef"
+  },
+  {
+   "kare": 284,
+   "tur": "hedef"
+  },
+  {
+   "kare": 319,
+   "tur": "hedef"
+  },
+  {
+   "kare": 344,
+   "tur": "hedef"
+  },
+  {
+   "kare": 361,
+   "tur": "hedef"
+  },
+  {
+   "kare": 394,
+   "tur": "hedef"
+  },
+  {
+   "kare": 420,
+   "tur": "hedef"
+  },
+  {
+   "kare": 439,
+   "tur": "hedef"
+  },
+  {
+   "kare": 466,
+   "tur": "hedef"
+  },
+  {
+   "kare": 497,
+   "tur": "hedef"
+  },
+  {
+   "kare": 519,
+   "tur": "hedef"
+  },
+  {
+   "kare": 545,
+   "tur": "hedef"
+  },
+  {
+   "kare": 574,
+   "tur": "hedef"
+  },
+  {
+   "kare": 598,
+   "tur": "hedef"
+  }
+ ]
+}

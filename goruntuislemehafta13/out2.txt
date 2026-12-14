@@ -1,0 +1,229 @@
+Veri klasoru: (calisma klasoru)
+
+==============================================================
+GOREV 1: fikstur_A.png uzerinde sablon_parca.png - alti yontem
+==============================================================
+Goruntu: 750x530  sablon: 68x68
+En iyi konum: SQDIFF ailesinde minimum, digerlerinde maksimum (cv::minMaxLoc).
+
+[fikstur_A.png]
+  TM_SQDIFF         en iyi konum=(66,396)  deger=19140.0000   -> cep(3,0) durum=dolu   [DOGRU]
+  TM_SQDIFF_NORMED  en iyi konum=(66,396)  deger=0.0002       -> cep(3,0) durum=dolu   [DOGRU]
+  TM_CCORR          en iyi konum=(396,176)  deger=84191784.0000 -> cep(1,3) durum=dolu   [DOGRU]
+  TM_CCORR_NORMED   en iyi konum=(66,286)  deger=0.9999       -> cep(2,0) durum=dolu   [DOGRU]
+  TM_CCOEFF         en iyi konum=(176,176)  deger=9637294.0000 -> cep(1,1) durum=dolu   [DOGRU]
+  TM_CCOEFF_NORMED  en iyi konum=(66,396)  deger=0.9991       -> cep(3,0) durum=dolu   [DOGRU]
+
+[EK KONTROL - egimli isikli fikstur_B.png, ayni sablonla]
+  TM_SQDIFF         en iyi konum=(506,286)  deger=1241845.0000 -> cep(2,4) durum=dolu   [DOGRU]
+  TM_SQDIFF_NORMED  en iyi konum=(506,286)  deger=0.0160       -> cep(2,4) durum=dolu   [DOGRU]
+  TM_CCORR          en iyi konum=(546,247)  deger=77434576.0000 -> hicbir cep degil (arka plan)   [YANLIS]
+  TM_CCORR_NORMED   en iyi konum=(506,286)  deger=0.9953       -> cep(2,4) durum=dolu   [DOGRU]
+  TM_CCOEFF         en iyi konum=(506,176)  deger=7667309.0000 -> cep(1,4) durum=dolu   [DOGRU]
+  TM_CCOEFF_NORMED  en iyi konum=(506,286)  deger=0.9597       -> cep(2,4) durum=dolu   [DOGRU]
+
+Kaydedildi: gorev1_skor_haritalari.png, gorev1_en_iyi_konumlar.png
+
+==============================================================
+GOREV 2: Fikstur doluluk kontrolu (TM_CCOEFF_NORMED + esik + NMSBoxes)
+==============================================================
+Sinif kurali: hicbir aciyla sablona benzemeyen cep = BOS; en iyi aci ~0 ve skor>=0.8 = DOGRU;
+              en iyi aci 0'dan farkli ve skor>=0.8 = TERS/EGIK; skor<0.8 = KUSURLU.
+
+--------------------------------------------------------------
+fikstur_A (temiz isik)
+--------------------------------------------------------------
+TM_CCOEFF_NORMED + NMSBoxes: esik 0.6 -> 20 parca, esik 0.8 -> 20 parca bulundu
+Bulunan cep izgarasi: 4 satir x 6 sutun
+Izgara merkezlerinin JSON'daki merkezlerden en buyuk sapmasi: 0.00 piksel
+
+Cep     | JSON durum          | Bizim sonuc         | skor(0 der) | en iyi aci/skor | >=0.6 | >=0.8 | Uyum
+--------+---------------------+---------------------+-------------+-----------------+-------+-------+-----
+ (0,0) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (0,1) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (0,2) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (0,3) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (0,4) | bos                 | bos                 | 0.074       | -   /0.074      | hayir | hayir | [OK]
+ (0,5) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (1,0) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (1,1) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (1,2) | ters/egik (90 der)  | ters/egik (90 der)  | 0.496       | 90  /0.982      | hayir | hayir | [OK]
+ (1,3) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (1,4) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (1,5) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (2,0) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (2,1) | bos                 | bos                 | 0.074       | -   /0.077      | hayir | hayir | [OK]
+ (2,2) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (2,3) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (2,4) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (2,5) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (3,0) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (3,1) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (3,2) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (3,3) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (3,4) | dogru               | dogru               | 0.999       | 0   /0.999      | evet  | evet  | [OK]
+ (3,5) | bos                 | bos                 | 0.074       | -   /0.074      | hayir | hayir | [OK]
+
+OZET (bizim sonuc): dogru=20  bos=3  ters/egik=1  kusurlu=0   (toplam 24 cep)
+OZET (JSON)       : dogru=20  bos=3  ters/egik=1  kusurlu=0   (JSON dolu_dogru_yonlu=20)
+JSON ile uyumlu cep sayisi: 24 / 24
+
+Esik karsilastirmasi (fikstur_A.png):
+   0.6 esiginde 20 parca, 0.8 esiginde 20 parca bulundu.
+   cep(1,2) 90 derece egik: skor(0 der)=0.496 < 0.6 oldugu icin iki esikte de bulunamadi
+   Iki esik arasinda bulunan parca kumesi ayni.
+
+--------------------------------------------------------------
+fikstur_B (egimli isik)
+--------------------------------------------------------------
+TM_CCOEFF_NORMED + NMSBoxes: esik 0.6 -> 19 parca, esik 0.8 -> 18 parca bulundu
+Bulunan cep izgarasi: 4 satir x 6 sutun
+Izgara merkezlerinin JSON'daki merkezlerden en buyuk sapmasi: 0.00 piksel
+
+Cep     | JSON durum          | Bizim sonuc         | skor(0 der) | en iyi aci/skor | >=0.6 | >=0.8 | Uyum
+--------+---------------------+---------------------+-------------+-----------------+-------+-------+-----
+ (0,0) | bos                 | bos                 | 0.050       | -   /0.081      | hayir | hayir | [OK]
+ (0,1) | dogru               | dogru               | 0.943       | 1   /0.953      | evet  | evet  | [OK]
+ (0,2) | dogru               | dogru               | 0.949       | 1   /0.960      | evet  | evet  | [OK]
+ (0,3) | ters/egik (6 der)   | ters/egik (6 der)   | 0.879       | 6   /0.965      | evet  | evet  | [OK]
+ (0,4) | dogru               | dogru               | 0.952       | -1  /0.963      | evet  | evet  | [OK]
+ (0,5) | dogru               | dogru               | 0.952       | -1  /0.963      | evet  | evet  | [OK]
+ (1,0) | dogru               | dogru               | 0.938       | -1  /0.948      | evet  | evet  | [OK]
+ (1,1) | dogru               | dogru               | 0.949       | -1  /0.960      | evet  | evet  | [OK]
+ (1,2) | dogru               | dogru               | 0.955       | 1   /0.965      | evet  | evet  | [OK]
+ (1,3) | bos                 | bos                 | 0.047       | -   /0.071      | hayir | hayir | [OK]
+ (1,4) | dogru               | dogru               | 0.959       | -1  /0.970      | evet  | evet  | [OK]
+ (1,5) | dogru               | dogru               | 0.959       | 1   /0.969      | evet  | evet  | [OK]
+ (2,0) | dogru               | dogru               | 0.937       | -1  /0.948      | evet  | evet  | [OK]
+ (2,1) | dogru               | dogru               | 0.949       | 1   /0.960      | evet  | evet  | [OK]
+ (2,2) | ters/egik (35 der)  | ters/egik (35 der)  | 0.492       | 35  /0.951      | hayir | hayir | [OK]
+ (2,3) | dogru               | dogru               | 0.959       | -1  /0.970      | evet  | evet  | [OK]
+ (2,4) | dogru               | dogru               | 0.960       | 1   /0.970      | evet  | evet  | [OK]
+ (2,5) | bos                 | bos                 | 0.051       | -   /0.072      | hayir | hayir | [OK]
+ (3,0) | dogru               | dogru               | 0.931       | 1   /0.941      | evet  | evet  | [OK]
+ (3,1) | dogru               | dogru               | 0.945       | -1  /0.955      | evet  | evet  | [OK]
+ (3,2) | bos                 | bos                 | 0.057       | -   /0.070      | hayir | hayir | [OK]
+ (3,3) | dogru               | dogru               | 0.955       | -1  /0.966      | evet  | evet  | [OK]
+ (3,4) | kusurlu             | kusurlu             | 0.683       | -1  /0.687      | evet  | hayir | [OK]
+ (3,5) | dogru               | dogru               | 0.954       | 1   /0.964      | evet  | evet  | [OK]
+
+OZET (bizim sonuc): dogru=17  bos=4  ters/egik=2  kusurlu=1   (toplam 24 cep)
+OZET (JSON)       : dogru=17  bos=4  ters/egik=2  kusurlu=1   (JSON dolu_dogru_yonlu=17)
+JSON ile uyumlu cep sayisi: 24 / 24
+
+Esik karsilastirmasi (fikstur_B.png):
+   0.6 esiginde 19 parca, 0.8 esiginde 18 parca bulundu.
+   cep(0,3) 6 derece egik oldugu halde 0.8 esiginde de 'bulundu' (skor 0.879) - esik tek basina egikligi yakalayamaz
+   cep(2,2) 35 derece egik: skor(0 der)=0.492 < 0.6 oldugu icin iki esikte de bulunamadi
+   cep(3,4) sadece 0.6 esiginde parca sayildi (skor 0.683); asil durumu: kusurlu
+
+==============================================================
+GOREV 3: my_ssd ve my_ncc (kendi fonksiyonlarimiz) - OpenCV ile karsilastirma
+==============================================================
+NOT: elle yazilmis dongu yavastir; Release modunda birkac saniye surer, Debug'da cok daha uzun surer.
+
+(a) fikstur_A.png uzerinde:
+  my_ssd  <->  cv::TM_SQDIFF
+    piksel farki : ortalama |fark| = 16.061326   maksimum |fark| = 94.000000   (OpenCV deger araligi 23216300.000, maks. bagil fark = 4.05e-06)
+    calisma suresi: benim = 742.2 ms   OpenCV = 15.16 ms   (benim 49 kat yavas)
+  my_ncc  <->  cv::TM_CCOEFF_NORMED
+    piksel farki : ortalama |fark| = 0.000002   maksimum |fark| = 0.000057   (OpenCV deger araligi 1.299, maks. bagil fark = 4.35e-05)
+    calisma suresi: benim = 1053.0 ms   OpenCV = 15.63 ms   (benim 67 kat yavas)
+
+(b) fikstur_B.png (egimli isik, vinyet, gurultu) uzerinde:
+  my_ssd en iyi (minimum) konum = (506,286)  deger=1241841  -> cep(2,4) durum=dolu
+  my_ncc en iyi (maksimum) konum = (506,286)  skor=0.9597  -> cep(2,4) durum=dolu
+  Dogru yonlu gercek parca sayisi (JSON) N = 17. Her fonksiyonun en iyi N tepesinden kaci gercek bir parcaya denk geliyor?
+     my_ssd : 12 / 17      my_ncc : 17 / 17
+     my_ssd'nin 'dogru yonlu parca olmayan' tepeleri (sol-ust konum -> en yakin cep): (396,66)->cep(0,3) durum=dolu, aci=6; (506,396)->cep(3,4) durum=kusurlu; (676,231)->arka plan; (550,138)->arka plan; (578,221)->arka plan; 
+
+Kaydedildi: gorev3_fikstur_B_ssd_ncc.png
+
+==============================================================
+GOREV 4: Videoda parca sayimi (x = 480 cizgisi, soldan saga)
+==============================================================
+Sablon: sablon_konveyor.png (66x66), esik = 0.80, NMS IoU = 0.30
+
+konveyor_kolay.mp4 isleniyor...
+  cikti videosu kaydedildi: konveyor_kolay_cikti.mp4
+  konveyor_kolay.mp4: islenen kare = 600 (JSON: 600)
+    BULUNAN sayim        : 19
+    DOGRU cevap (hedef)  : 19      (sayilmamasi gereken diger nesne: 0)
+    fark                 : 0   -> [OK] sayilar esit
+    gecis karesi eslesmesi (+-2 kare): 19 / 19 dogru gecisle eslesti, 0 fazla, 0 eksik
+    bulunan gecis kareleri: 115 142 177 207 241 260 284 319 344 361 394 419 439 466 497 519 545 574 598 
+    dogru   gecis kareleri: 115 142 177 207 241 260 284 319 344 361 394 420 439 466 497 519 545 574 598 
+
+konveyor_zor.mp4 isleniyor...
+  cikti videosu kaydedildi: konveyor_zor_cikti.mp4
+  konveyor_zor.mp4: islenen kare = 600 (JSON: 600)
+    BULUNAN sayim        : 14
+    DOGRU cevap (hedef)  : 14      (sayilmamasi gereken diger nesne: 7)
+    fark                 : 0   -> [OK] sayilar esit
+    gecis karesi eslesmesi (+-2 kare): 14 / 14 dogru gecisle eslesti, 0 fazla, 0 eksik
+    bulunan gecis kareleri: 113 124 164 192 209 242 261 292 364 396 412 443 482 573 
+    dogru   gecis kareleri: 113 125 164 192 209 242 261 292 364 396 412 443 482 573 
+
+==============================================================
+GOREV 5: Esik ve sablon analizi (zor video)
+==============================================================
+Dogru cevap (zor video): hedef=14, kare pul=4, altigen somun=3  (cizgiyi gecen toplam 21 nesne; sadece hedefler sayilmali)
+Zor video sablon_konveyor.png ile taraniyor (tek gecis, 46 esik)...
+
+TABLO (esik 0.5 -> 0.9, adim 0.05):
+ Esik | Sayim | Dogru hedef | Kacan hedef | Sayilan kare pul | Sayilan somun | Diger fazla
+------+-------+-------------+-------------+------------------+---------------+------------
+ 0.50 | 21    | 14          | 0           | 4                | 3             | 0         
+ 0.55 | 21    | 14          | 0           | 4                | 3             | 0         
+ 0.60 | 18    | 14          | 0           | 4                | 0             | 0         
+ 0.65 | 18    | 14          | 0           | 4                | 0             | 0         
+ 0.70 | 18    | 14          | 0           | 4                | 0             | 0         
+ 0.75 | 14    | 14          | 0           | 0                | 0             | 0         
+ 0.80 | 14    | 14          | 0           | 0                | 0             | 0         
+ 0.85 | 14    | 14          | 0           | 0                | 0             | 0         
+ 0.90 | 10    | 10          | 4           | 0                | 0             | 0         
+
+SINIR ESIKLERI (0.01 adimli ince taramadan):
+  * Hedef parcalar esik >= 0.89 olunca KACMAYA baslar (ilk eksik sayim).
+  * Kare pul esik <= 0.70 iken yanlislikla SAYILMAYA baslar.
+  * Altigen somun esik <= 0.59 iken yanlislikla SAYILMAYA baslar.
+  * Tam dogru sayim (14 hedef, 0 yanlis, 0 kacan) araligi: 0.71 - 0.88
+
+--------------------------------------------------------------
+FIKSTUR SABLONU (sablon_parca.png) VIDEODA
+--------------------------------------------------------------
+
+konveyor_zor.mp4 - fikstur sablonuyla: tum karelerdeki en yuksek TM_CCOEFF_NORMED skoru = 0.745 (kare 319)  [dogru hedef sayisi 14]
+ Esik | Sayim | Dogru hedef | Kacan hedef | Sayilan kare pul | Sayilan somun | Diger fazla
+------+-------+-------------+-------------+------------------+---------------+------------
+ 0.50 | 14    | 14          | 0           | 0                | 0             | 0         
+ 0.55 | 14    | 14          | 0           | 0                | 0             | 0         
+ 0.60 | 14    | 14          | 0           | 0                | 0             | 0         
+ 0.65 | 10    | 10          | 4           | 0                | 0             | 0         
+ 0.70 | 8     | 8           | 6           | 0                | 0             | 0         
+ 0.75 | 0     | 0           | 14          | 0                | 0             | 0         
+ 0.80 | 0     | 0           | 14          | 0                | 0             | 0         
+ 0.85 | 0     | 0           | 14          | 0                | 0             | 0         
+ 0.90 | 0     | 0           | 14          | 0                | 0             | 0         
+
+konveyor_kolay.mp4 - fikstur sablonuyla: tum karelerdeki en yuksek TM_CCOEFF_NORMED skoru = 0.793 (kare 571)  [dogru hedef sayisi 19]
+ Esik | Sayim | Dogru hedef | Kacan hedef | Sayilan kare pul | Sayilan somun | Diger fazla
+------+-------+-------------+-------------+------------------+---------------+------------
+ 0.50 | 19    | 19          | 0           | 0                | 0             | 0         
+ 0.55 | 19    | 19          | 0           | 0                | 0             | 0         
+ 0.60 | 19    | 19          | 0           | 0                | 0             | 0         
+ 0.65 | 19    | 19          | 0           | 0                | 0             | 0         
+ 0.70 | 19    | 19          | 0           | 0                | 0             | 0         
+ 0.75 | 19    | 19          | 0           | 0                | 0             | 0         
+ 0.80 | 0     | 0           | 19          | 0                | 0             | 0         
+ 0.85 | 0     | 0           | 19          | 0                | 0             | 0         
+ 0.90 | 0     | 0           | 19          | 0                | 0             | 0         
+
+YORUM: Fikstur sablonu gri/metal bir fikstur zemininde, parcanin etrafinda koyu bir cep halkasi ve fikstur isigi ile
+cekilmistir; konveyor videosunda ise parca koyu bantta, halkasiz ve farkli aydinlatmayla gorunur. Sablondaki arka plan/halka
+pikselleri sahnede yoktur, bu yuzden skorlar dusuk kalir ve esige gore sayim kacar. Sablon aranan sahneden (ayni kamera,
+isik, olcek ve arka plan) yalnizca parcayi kapsayacak sekilde kirpilmalidir.
+
+Kaydedildi: gorev5_esik_tablosu.csv, gorev5_sablon_karsilastirma.png
+
+Tum gorevler tamamlandi.

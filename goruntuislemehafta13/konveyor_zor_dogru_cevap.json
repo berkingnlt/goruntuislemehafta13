@@ -1,0 +1,99 @@
+{
+ "video": "konveyor_zor.mp4",
+ "boyut": [
+  960,
+  540
+ ],
+ "fps": 30,
+ "kare_sayisi": 600,
+ "bant_hizi_px_kare": 6,
+ "sayim_cizgisi_x": 480,
+ "cizgiyi_gecen_hedef_parca": 14,
+ "cizgiyi_gecen_diger_parca": 7,
+ "gecisler": [
+  {
+   "kare": 113,
+   "tur": "hedef"
+  },
+  {
+   "kare": 125,
+   "tur": "hedef"
+  },
+  {
+   "kare": 138,
+   "tur": "square"
+  },
+  {
+   "kare": 164,
+   "tur": "hedef"
+  },
+  {
+   "kare": 192,
+   "tur": "hedef"
+  },
+  {
+   "kare": 209,
+   "tur": "hedef"
+  },
+  {
+   "kare": 242,
+   "tur": "hedef"
+  },
+  {
+   "kare": 261,
+   "tur": "hedef"
+  },
+  {
+   "kare": 292,
+   "tur": "hedef"
+  },
+  {
+   "kare": 306,
+   "tur": "square"
+  },
+  {
+   "kare": 333,
+   "tur": "hex"
+  },
+  {
+   "kare": 364,
+   "tur": "hedef"
+  },
+  {
+   "kare": 396,
+   "tur": "hedef"
+  },
+  {
+   "kare": 412,
+   "tur": "hedef"
+  },
+  {
+   "kare": 443,
+   "tur": "hedef"
+  },
+  {
+   "kare": 455,
+   "tur": "hex"
+  },
+  {
+   "kare": 482,
+   "tur": "hedef"
+  },
+  {
+   "kare": 507,
+   "tur": "square"
+  },
+  {
+   "kare": 523,
+   "tur": "square"
+  },
+  {
+   "kare": 549,
+   "tur": "hex"
+  },
+  {
+   "kare": 573,
+   "tur": "hedef"
+  }
+ ]
+}
